@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HopeBridge Community Foundation | Building Hope, Empowering Communities</title>
+    <meta name="description"
+        content="HopeBridge Community Foundation is a non-profit organization dedicated to empowering communities through education, youth development, and sustainable initiatives in Nigeria.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS (Play CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-white text-dark font-sans dark:bg-gray-950 dark:text-gray-100 transition-colors duration-300">
+
+    <!-- Header/Navigation -->
+    <header id="main-nav"
+        class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-white/80 backdrop-blur-md border-b border-transparent dark:bg-gray-950/80">
+        <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#home" class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                    <i data-lucide="heart" class="text-white w-6 h-6"></i>
+                </div>
+                <span class="text-xl font-heading font-bold text-primary dark:text-white">HopeBridge</span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <div class="hidden lg:flex items-center gap-8 font-medium">
+                <a href="#home" class="hover:text-primary transition-colors text-primary">Home</a>
+                <a href="#about" class="hover:text-primary transition-colors">About</a>
+                <a href="#programs" class="hover:text-primary transition-colors">Programs</a>
+                <a href="#impact" class="hover:text-primary transition-colors">Impact</a>
+                <a href="#get-involved" class="hover:text-primary transition-colors">Get Involved</a>
+                <a href="#blog" class="hover:text-primary transition-colors">Blog</a>
+                <a href="#contact" class="hover:text-primary transition-colors">Contact</a>
+
+                <div class="flex items-center gap-4 pl-4 border-l border-gray-200 dark:border-gray-800">
+                    <div class="relative group">
+                        <button class="flex items-center gap-1 hover:text-primary transition-colors py-2">
+                            <i data-lucide="languages" class="w-4 h-4"></i>
+                            <span>EN</span>
+                            <i data-lucide="chevron-down" class="w-3 h-3"></i>
+                        </button>
+                        <div
+                            class="absolute top-full right-0 mt-2 w-32 bg-white dark:bg-gray-900 shadow-2xl rounded-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all border border-gray-100 dark:border-gray-800 z-50">
+                            <a href="#"
+                                class="block px-4 py-2 hover:bg-light dark:hover:bg-gray-800 font-bold text-primary">English</a>
+                            <a href="#" class="block px-4 py-2 hover:bg-light dark:hover:bg-gray-800">Yoruba</a>
+                            <a href="#" class="block px-4 py-2 hover:bg-light dark:hover:bg-gray-800">Igbo</a>
+                            <a href="#" class="block px-4 py-2 hover:bg-light dark:hover:bg-gray-800">Hausa</a>
+                        </div>
+                    </div>
+                    <button id="theme-toggle"
+                        class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                        <i data-lucide="sun" class="hidden dark:block w-5 h-5"></i>
+                        <i data-lucide="moon" class="block dark:hidden w-5 h-5"></i>
+                    </button>
+                    <a href="#donate"
+                        class="bg-primary hover:bg-primary/90 text-white px-6 py-2.5 rounded-full font-bold shadow-lg shadow-primary/20 transition-all transform hover:-translate-y-0.5">
+                        Donate Now
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button id="mobile-menu-btn" class="lg:hidden p-2">
+                <i data-lucide="menu" class="w-8 h-8"></i>
+            </button>
+        </nav>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu"
+            class="fixed inset-0 bg-white dark:bg-gray-950 z-[60] flex flex-col items-center justify-center gap-8 translate-x-full transition-transform duration-500 lg:hidden">
+            <button id="close-mobile-menu" class="absolute top-6 right-6 p-2">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+            <a href="#home" class="text-2xl font-bold text-primary">Home</a>
+            <a href="#about" class="text-2xl font-bold">About</a>
+            <a href="#programs" class="text-2xl font-bold">Programs</a>
+            <a href="#impact" class="text-2xl font-bold">Impact</a>
+            <a href="#get-involved" class="text-2xl font-bold">Get Involved</a>
+            <a href="#blog" class="text-2xl font-bold">Blog</a>
+            <a href="#contact" class="text-2xl font-bold">Contact</a>
+            <a href="#donate" class="bg-primary text-white px-10 py-4 rounded-full font-bold text-xl">Donate Now</a>
+        </div>
+    </header>
+
+    <main class="pt-20">
+        <!-- Hero Section -->
+        <section id="home" class="relative h-[90vh] flex items-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070&auto=format&fit=crop"
+                    alt="Hero Background" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"></div>
+            </div>
+
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="max-w-3xl space-y-8 reveal">
+                    <span
+                        class="inline-block px-4 py-1.5 bg-primary/20 text-primary border border-primary/30 rounded-full text-sm font-bold tracking-wider uppercase backdrop-blur-sm">
+                        Welcome to HopeBridge
+                    </span>
+                    <h1 class="text-5xl lg:text-7xl font-display font-bold text-white leading-tight">
+                        Together, We Can <span class="text-primary">Build Hope</span> and Change Lives
+                    </h1>
+                    <p class="text-xl text-gray-200 leading-relaxed max-w-2xl">
+                        Empowering communities through education, youth development, and sustainable initiatives. We
+                        bridge the gap between potential and opportunity.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <a href="#donate" class="btn-primary flex items-center gap-2 text-lg">
+                            Donate Now <i data-lucide="heart" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#volunteer"
+                            class="bg-white/10 hover:bg-white/20 text-white px-8 py-3 rounded-full font-bold backdrop-blur-md border border-white/30 transition-all flex items-center gap-2 text-lg">
+                            Become a Volunteer <i data-lucide="users" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Stats & Progress Overlay -->
+            <div class="absolute bottom-10 right-6 hidden xl:block w-96">
+                <div class="glass p-8 rounded-[2rem] border border-white/20 shadow-2xl space-y-6 reveal"
+                    style="animation-delay: 0.4s">
+                    <div class="flex items-center justify-between mb-2 text-white">
+                        <span class="font-bold flex items-center gap-2"><i data-lucide="trending-up"
+                                class="text-primary w-5 h-5"></i> 2026 Goal</span>
+                        <span class="opacity-70 text-sm">75% Achieved</span>
+                    </div>
+                    <!-- Donation Progress Bar -->
+                    <div class="w-full bg-white/20 rounded-full h-3 overflow-hidden outline outline-1 outline-white/10">
+                        <div
+                            class="bg-primary h-full w-[75%] rounded-full shadow-[0_0_15px_rgba(30,127,92,0.5)] relative">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-[pulse_2s_infinite]">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 text-white">
+                        <div class="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center text-primary">
+                            <i data-lucide="award"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm opacity-70">Impact Milestone</p>
+                            <p class="font-bold">50k Children supported</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 bg-light dark:bg-gray-900 border-y border-gray-200 dark:border-gray-800">
+            <div class="container mx-auto px-6 mb-16 text-center reveal">
+                <h2 class="text-sm font-bold text-primary tracking-widest uppercase mb-4">Our Story</h2>
+                <h3 class="text-4xl lg:text-6xl font-display font-bold text-dark dark:text-white leading-tight">Founded
+                    with Passion, Driven by Purpose</h3>
+            </div>
+
+            <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative reveal">
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-secondary rounded-full -z-10 opacity-20"></div>
+                    <img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?q=80&w=2070&auto=format&fit=crop"
+                        alt="Community gathering"
+                        class="rounded-3xl shadow-2xl relative z-10 w-full aspect-video object-cover">
+                    <div
+                        class="absolute -bottom-10 -right-10 bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-xl hidden md:block border border-gray-100 dark:border-gray-700">
+                        <p class="text-primary text-4xl font-bold mb-1">10+</p>
+                        <p class="text-sm font-medium opacity-70 italic font-heading">Years of dedicated service</p>
+                    </div>
+                </div>
+                <div class="space-y-6 reveal" style="animation-delay: 0.2s">
+                    <p class="text-lg opacity-80 leading-relaxed italic border-l-4 border-secondary pl-6">
+                        "We believe that every child, regardless of their background, deserves the opportunity to dream
+                        and the tools to make those dreams a reality."
+                    </p>
+                    <p class="text-lg opacity-80 leading-relaxed">
+                        HopeBridge Community Foundation was established in response to the growing educational and
+                        economic disparities in underserved communities. Borne out of a desire to see every child in
+                        Nigeria reach their full potential, we focus on breaking cycles of poverty through strategic
+                        interventions.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3 font-medium">
+                            <i data-lucide="check-circle" class="text-primary"></i>
+                            Community-Led Initiatives
+                        </li>
+                        <li class="flex items-center gap-3 font-medium">
+                            <i data-lucide="check-circle" class="text-primary"></i>
+                            Transparent Impact Tracking
+                        </li>
+                        <li class="flex items-center gap-3 font-medium">
+                            <i data-lucide="check-circle" class="text-primary"></i>
+                            Global Standards, Local Expertise
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Mission/Vision/Values -->
+            <div class="container mx-auto px-6 mt-24">
+                <div class="grid md:grid-cols-2 gap-12 mb-20">
+                    <div
+                        class="bg-white dark:bg-gray-800 p-12 rounded-[2rem] shadow-lg border border-gray-100 dark:border-gray-700 reveal">
+                        <div
+                            class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-8">
+                            <i data-lucide="target" class="w-10 h-10"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-6 font-display">Our Mission</h3>
+                        <p class="text-lg opacity-80 leading-relaxed">
+                            To empower underserved communities by providing access to education, skills development, and
+                            sustainable opportunities that foster long-term growth and self-reliance.
+                        </p>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-12 rounded-[2rem] shadow-lg border border-gray-100 dark:border-gray-700 reveal"
+                        style="animation-delay: 0.2s">
+                        <div
+                            class="w-16 h-16 bg-secondary/10 rounded-2xl flex items-center justify-center text-secondary mb-8">
+                            <i data-lucide="eye" class="w-10 h-10"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-6 font-display">Our Vision</h3>
+                        <p class="text-lg opacity-80 leading-relaxed">
+                            A Nigeria where every child and youth is empowered with the knowledge and skills necessary
+                            to contribute positively to their community and thrive in a global economy.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-5 gap-6 reveal mb-24">
+                    <div
+                        class="text-center space-y-4 p-8 bg-white dark:bg-gray-800 rounded-2xl transition-all hover:bg-primary hover:text-white group border border-gray-100 dark:border-gray-700">
+                        <div class="flex justify-center"><i data-lucide="shield-check"
+                                class="text-primary group-hover:text-white w-10 h-10"></i></div>
+                        <h4 class="font-bold">Integrity</h4>
+                    </div>
+                    <div
+                        class="text-center space-y-4 p-8 bg-white dark:bg-gray-800 rounded-2xl transition-all hover:bg-primary hover:text-white group border border-gray-100 dark:border-gray-700">
+                        <div class="flex justify-center"><i data-lucide="heart"
+                                class="text-primary group-hover:text-white w-10 h-10"></i></div>
+                        <h4 class="font-bold">Compassion</h4>
+                    </div>
+                    <div
+                        class="text-center space-y-4 p-8 bg-white dark:bg-gray-800 rounded-2xl transition-all hover:bg-primary hover:text-white group border border-gray-100 dark:border-gray-700">
+                        <div class="flex justify-center"><i data-lucide="refresh-cw"
+                                class="text-primary group-hover:text-white w-10 h-10"></i></div>
+                        <h4 class="font-bold">Transparency</h4>
+                    </div>
+                    <div
+                        class="text-center space-y-4 p-8 bg-white dark:bg-gray-800 rounded-2xl transition-all hover:bg-primary hover:text-white group border border-gray-100 dark:border-gray-700">
+                        <div class="flex justify-center"><i data-lucide="users"
+                                class="text-primary group-hover:text-white w-10 h-10"></i></div>
+                        <h4 class="font-bold">Community</h4>
+                    </div>
+                    <div
+                        class="text-center space-y-4 p-8 bg-white dark:bg-gray-800 rounded-2xl transition-all hover:bg-primary hover:text-white group border border-gray-100 dark:border-gray-700">
+                        <div class="flex justify-center"><i data-lucide="leaf"
+                                class="text-primary group-hover:text-white w-10 h-10"></i></div>
+                        <h4 class="font-bold">Sustainability</h4>
+                    </div>
+                </div>
+
+                <!-- Leadership Team -->
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-4xl lg:text-5xl font-display font-bold mb-6">Our Leadership Team</h2>
+                    <p class="text-lg opacity-70 max-w-2xl mx-auto">Meet the dedicated individuals leading the charge
+                        for change at HopeBridge.</p>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 reveal">
+                    <!-- Leader 1 -->
+                    <div class="group">
+                        <div class="relative overflow-hidden rounded-[2rem] aspect-[3/4] mb-6">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1976"
+                                alt="Dr. Amina Yusuf"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-8">
+                                <div class="flex gap-4">
+                                    <a href="#" class="text-white hover:text-primary"><i data-lucide="linkedin"></i></a>
+                                    <a href="#" class="text-white hover:text-primary"><i data-lucide="twitter"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <h4 class="text-2xl font-bold font-heading">Dr. Amina Yusuf</h4>
+                        <p class="text-primary font-medium">Executive Director</p>
+                    </div>
+                    <!-- Leader 2 -->
+                    <div class="group" style="animation-delay: 0.1s">
+                        <div class="relative overflow-hidden rounded-[2rem] aspect-[3/4] mb-6">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1974"
+                                alt="John Okoro"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-8">
+                                <div class="flex gap-4">
+                                    <a href="#" class="text-white hover:text-primary"><i data-lucide="linkedin"></i></a>
+                                    <a href="#" class="text-white hover:text-primary"><i data-lucide="twitter"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <h4 class="text-2xl font-bold font-heading">John Okoro</h4>
+                        <p class="text-primary font-medium">Head of Programs</p>
+                    </div>
+                    <!-- Leader 3 -->
+                    <div class="group" style="animation-delay: 0.2s">
+                        <div class="relative overflow-hidden rounded-[2rem] aspect-[3/4] mb-6">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=2000"
+                                alt="Sarah Adebayo"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-8">
+                                <div class="flex gap-4">
+                                    <a href="#" class="text-white hover:text-primary"><i data-lucide="linkedin"></i></a>
+                                    <a href="#" class="text-white hover:text-primary"><i data-lucide="twitter"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <h4 class="text-2xl font-bold font-heading">Sarah Adebayo</h4>
+                        <p class="text-primary font-medium">Finance Director</p>
+                    </div>
+                    <!-- Leader 4 -->
+                    <div class="group" style="animation-delay: 0.3s">
+                        <div class="relative overflow-hidden rounded-[2rem] aspect-[3/4] mb-6">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2070"
+                                alt="David Chen"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-8">
+                                <div class="flex gap-4">
+                                    <a href="#" class="text-white hover:text-primary"><i data-lucide="linkedin"></i></a>
+                                    <a href="#" class="text-white hover:text-primary"><i data-lucide="twitter"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <h4 class="text-2xl font-bold font-heading">David Chen</h4>
+                        <p class="text-primary font-medium">Comms & Partnerships</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Programs Section -->
+        <section id="programs" class="py-24">
+            <div class="container mx-auto px-6 text-center max-w-3xl mb-16 reveal">
+                <h2 class="text-primary font-bold uppercase tracking-widest mb-4">Our Core Programs</h2>
+                <h3 class="text-4xl lg:text-5xl font-display font-bold mb-6">Sustainable Solutions for Real Change</h3>
+                <p class="text-lg opacity-70">We focus our efforts on three primary pillars of growth, ensuring a
+                    holistic approach to community development.</p>
+            </div>
+
+            <div class="space-y-24">
+                <!-- Education Program -->
+                <div class="container mx-auto px-6 reveal">
+                    <div
+                        class="bg-white dark:bg-gray-900 rounded-[3rem] shadow-2xl overflow-hidden grid lg:grid-cols-2">
+                        <div class="p-12 lg:p-20 space-y-8">
+                            <div
+                                class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary">
+                                <i data-lucide="book-open" class="w-10 h-10"></i>
+                            </div>
+                            <h2 class="text-4xl font-display font-bold">Education Support Program</h2>
+                            <p class="text-lg opacity-80 leading-relaxed">
+                                We believe education is the most powerful weapon to change the world. Our program
+                                focuses on
+                                reducing the number of out-of-school children in Nigeria by providing the necessary
+                                resources and environments for learning.
+                            </p>
+                            <div class="grid sm:grid-cols-2 gap-6">
+                                <div class="bg-light dark:bg-gray-800 p-6 rounded-2xl">
+                                    <h4 class="font-bold mb-2">Who It Helps</h4>
+                                    <p class="text-sm opacity-70">Children in underserved rural communities.</p>
+                                </div>
+                                <div class="bg-light dark:bg-gray-800 p-6 rounded-2xl">
+                                    <h4 class="font-bold mb-2">Impact</h4>
+                                    <p class="text-sm opacity-70">100% literacy rate in target areas.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative min-h-[400px]">
+                            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=2070&auto=format&fit=crop"
+                                alt="Education" class="absolute inset-0 w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Youth Empowerment -->
+                <div class="container mx-auto px-6 reveal">
+                    <div
+                        class="bg-white dark:bg-gray-900 rounded-[3rem] shadow-2xl overflow-hidden grid lg:grid-cols-2">
+                        <div class="relative min-h-[400px] order-2 lg:order-1">
+                            <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=2069&auto=format&fit=crop"
+                                alt="Youth" class="absolute inset-0 w-full h-full object-cover">
+                        </div>
+                        <div class="p-12 lg:p-20 space-y-8 order-1 lg:order-2">
+                            <div
+                                class="w-16 h-16 bg-secondary/10 rounded-2xl flex items-center justify-center text-secondary">
+                                <i data-lucide="zap" class="w-10 h-10"></i>
+                            </div>
+                            <h2 class="text-4xl font-display font-bold">Youth Empowerment Program</h2>
+                            <p class="text-lg opacity-80 leading-relaxed">
+                                Equipping young Nigerians with digital and vocational skills required for the
+                                21st-century workforce, fostering entrepreneurship and self-reliance.
+                            </p>
+                            <div class="grid sm:grid-cols-2 gap-6">
+                                <div class="bg-light dark:bg-gray-800 p-6 rounded-2xl">
+                                    <h4 class="font-bold mb-2">Who It Helps</h4>
+                                    <p class="text-sm opacity-70">Unemployed youth (ages 18-35).</p>
+                                </div>
+                                <div class="bg-light dark:bg-gray-800 p-6 rounded-2xl">
+                                    <h4 class="font-bold mb-2">Impact</h4>
+                                    <p class="text-sm opacity-70">Increased local job creation.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Community Development -->
+                <div class="container mx-auto px-6 reveal">
+                    <div
+                        class="bg-white dark:bg-gray-900 rounded-[3rem] shadow-2xl overflow-hidden grid lg:grid-cols-2">
+                        <div class="p-12 lg:p-20 space-y-8">
+                            <div
+                                class="w-16 h-16 bg-dark/10 rounded-2xl flex items-center justify-center text-dark dark:text-white">
+                                <i data-lucide="home" class="w-10 h-10"></i>
+                            </div>
+                            <h2 class="text-4xl font-display font-bold">Community Development</h2>
+                            <p class="text-lg opacity-80 leading-relaxed">
+                                Improving rural infrastructure, ensuring access to clean water, reliable energy, and
+                                sustainable waste management systems.
+                            </p>
+                            <div class="grid sm:grid-cols-2 gap-6">
+                                <div class="bg-light dark:bg-gray-800 p-6 rounded-2xl">
+                                    <h4 class="font-bold mb-2">Who It Helps</h4>
+                                    <p class="text-sm opacity-70">Infrastructure-deprived rural areas.</p>
+                                </div>
+                                <div class="bg-light dark:bg-gray-800 p-6 rounded-2xl">
+                                    <h4 class="font-bold mb-2">Impact</h4>
+                                    <p class="text-sm opacity-70">Improved health and quality of life.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative min-h-[400px]">
+                            <img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?q=80&w=2070&auto=format&fit=crop"
+                                alt="Community" class="absolute inset-0 w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Impact Section -->
+        <section id="impact" class="py-24 bg-primary text-white overflow-hidden relative">
+            <div class="absolute -top-40 -right-40 w-96 h-96 border-8 border-white/10 rounded-full"></div>
+            <div class="absolute -bottom-20 -left-20 w-64 h-64 border-8 border-white/5 rounded-full"></div>
+
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-xl font-bold uppercase tracking-widest mb-4">Quantifying Our Impact</h2>
+                    <h3 class="text-4xl lg:text-7xl font-display font-bold">Measurable Growth</h3>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-12 text-center reveal mb-24">
+                    <div class="space-y-2">
+                        <div class="text-5xl lg:text-7xl font-display font-bold"><span class="counter"
+                                data-target="15000">0</span>+</div>
+                        <p class="font-medium opacity-80 uppercase tracking-widest text-sm">Children Supported</p>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="text-5xl lg:text-7xl font-display font-bold"><span class="counter"
+                                data-target="42">0</span>+</div>
+                        <p class="font-medium opacity-80 uppercase tracking-widest text-sm">Communities Reached</p>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="text-5xl lg:text-7xl font-display font-bold"><span class="counter"
+                                data-target="850">0</span>+</div>
+                        <p class="font-medium opacity-80 uppercase tracking-widest text-sm">Volunteers Engaged</p>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="text-5xl lg:text-7xl font-display font-bold"><span class="counter"
+                                data-target="120">0</span>+</div>
+                        <p class="font-medium opacity-80 uppercase tracking-widest text-sm">Projects Done</p>
+                    </div>
+                </div>
+
+                <!-- Transparency Breakdown -->
+                <div
+                    class="bg-white/10 backdrop-blur-md rounded-[3rem] p-12 lg:p-20 border border-white/20 reveal mb-24">
+                    <div class="grid lg:grid-cols-2 gap-16 items-center">
+                        <div class="space-y-8">
+                            <h4 class="text-3xl font-display font-bold">Where Your Donation Goes</h4>
+                            <p class="opacity-80 text-lg">Over 85% of all funds raised go directly to programmatic
+                                activities, ensuring your support creates maximum impact.</p>
+                            <div class="space-y-6">
+                                <div class="flex items-center gap-6">
+                                    <div class="w-3 h-3 rounded-full bg-white shrink-0"></div>
+                                    <div class="flex-1">
+                                        <div class="flex justify-between font-bold mb-1"><span>Direct Program
+                                                Support</span><span>85%</span></div>
+                                        <div class="w-full bg-white/20 h-1.5 rounded-full overflow-hidden">
+                                            <div class="bg-white h-full w-[85%]"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-6">
+                                    <div class="w-3 h-3 rounded-full bg-secondary shrink-0"></div>
+                                    <div class="flex-1">
+                                        <div class="flex justify-between font-bold mb-1">
+                                            <span>Operations</span><span>10%</span></div>
+                                        <div class="w-full bg-white/20 h-1.5 rounded-full overflow-hidden">
+                                            <div class="bg-secondary h-full w-[10%]"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-center">
+                            <div
+                                class="relative w-64 h-64 rounded-full border-[20px] border-white/20 flex items-center justify-center">
+                                <div
+                                    class="absolute inset-[-20px] rounded-full border-[20px] border-white border-l-transparent border-t-transparent border-b-transparent rotate-[-45deg]">
+                                </div>
+                                <div class="text-center">
+                                    <span class="text-4xl font-display font-bold">85%</span>
+                                    <p class="text-xs uppercase font-bold opacity-70">Direct Impact</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Success Stories -->
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-4xl lg:text-5xl font-display font-bold mb-4">Stories of Change</h2>
+                    <p class="opacity-70">Real impact on real lives.</p>
+                </div>
+                <div class="grid lg:grid-cols-2 gap-12 mb-24 reveal">
+                    <!-- Success Story 1 -->
+                    <div
+                        class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-10 shadow-xl border border-gray-100 dark:border-gray-700 flex flex-col md:flex-row gap-10 text-dark dark:text-white">
+                        <div class="md:w-1/3">
+                            <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600" alt="Chidi"
+                                class="w-full h-full object-cover rounded-2xl shadow-lg">
+                        </div>
+                        <div class="md:w-2/3 space-y-4">
+                            <div class="flex text-secondary"><i data-lucide="star" class="fill-current"></i><i
+                                    data-lucide="star" class="fill-current"></i><i data-lucide="star"
+                                    class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i
+                                    data-lucide="star" class="fill-current"></i></div>
+                            <h4 class="text-2xl font-bold font-heading italic">"HopeBridge gave me the chance to go back
+                                to school. I want to be a doctor now."</h4>
+                            <p class="opacity-70">— Chidi, Grade 8 Beneficiary</p>
+                            <p class="text-sm opacity-60 leading-relaxed">Through our Education Support Program, Chidi
+                                received a full scholarship and school supplies after being out of school for two years
+                                due to financial constraints.</p>
+                        </div>
+                    </div>
+                    <!-- Success Story 2 -->
+                    <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-10 shadow-xl border border-gray-100 dark:border-gray-700 flex flex-col md:flex-row gap-10 text-dark dark:text-white"
+                        style="animation-delay: 0.2s">
+                        <div class="md:w-1/3">
+                            <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=600" alt="Sarah"
+                                class="w-full h-full object-cover rounded-2xl shadow-lg">
+                        </div>
+                        <div class="md:w-2/3 space-y-4">
+                            <div class="flex text-secondary"><i data-lucide="star" class="fill-current"></i><i
+                                    data-lucide="star" class="fill-current"></i><i data-lucide="star"
+                                    class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i
+                                    data-lucide="star" class="fill-current"></i></div>
+                            <h4 class="text-2xl font-bold font-heading italic">"I learned web development through the
+                                Youth Empowerment program, and I'm now a freelancer."</h4>
+                            <p class="opacity-70">— Sarah, Skills Training Graduate</p>
+                            <p class="text-sm opacity-60 leading-relaxed">Sarah attended our 6-month intensive digital
+                                skills workshop and now earns a sustainable income contributing to global tech projects.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery -->
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-4xl lg:text-5xl font-display font-bold mb-4">Foundation Gallery</h2>
+                    <p class="opacity-70">Glimpses into our community outreach programs.</p>
+                </div>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-[250px] reveal mb-24">
+                    <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800"
+                        class="w-full h-full object-cover rounded-2xl col-span-2 row-span-2 shadow-lg" alt="Outreach">
+                    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=400"
+                        class="w-full h-full object-cover rounded-2xl shadow-lg" alt="Community">
+                    <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=400"
+                        class="w-full h-full object-cover rounded-2xl shadow-lg" alt="Children">
+                    <img src="https://images.unsplash.com/photo-1524069290683-0457abfe42c3?w=400"
+                        class="w-full h-full object-cover rounded-2xl shadow-lg" alt="Team">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=400"
+                        class="w-full h-full object-cover rounded-2xl shadow-lg" alt="School">
+                </div>
+
+                <!-- Annual Report CTA -->
+                <div
+                    class="bg-white/10 backdrop-blur-lg rounded-3xl p-12 lg:p-16 text-white flex flex-col lg:flex-row items-center justify-between gap-12 reveal">
+                    <div class="space-y-4 max-w-xl">
+                        <h2 class="text-4xl font-display font-bold">2025 Annual Impact Report</h2>
+                        <p class="text-lg opacity-70">Dive deeper into our data, financials, and project outcomes. We
+                            believe in 100% transparency.</p>
+                    </div>
+                    <a href="#"
+                        class="btn-primary bg-white text-dark hover:bg-gray-100 flex items-center gap-3 text-xl py-5 px-10 rounded-full font-bold">
+                        Download PDF <i data-lucide="download"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Get Involved Section -->
+        <section id="get-involved" class="py-24 bg-light dark:bg-gray-950">
+            <div class="container mx-auto px-6 text-center mb-16 reveal">
+                <h2 class="text-primary font-bold uppercase tracking-widest mb-4">Help Us Bridge the Gap</h2>
+                <h3 class="text-4xl lg:text-6xl font-display font-bold">Join the Movement</h3>
+            </div>
+
+            <!-- Donation Hub -->
+            <div id="donate" class="container mx-auto px-6 mb-24 reveal">
+                <div class="bg-white dark:bg-gray-900 rounded-[3rem] shadow-2xl overflow-hidden grid lg:grid-cols-2">
+                    <div class="p-12 lg:p-16 space-y-8 bg-primary/5 dark:bg-primary/10">
+                        <h2 class="text-4xl font-display font-bold">Make a Donation</h2>
+                        <div
+                            class="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700 space-y-2">
+                            <p class="text-sm opacity-60 uppercase font-bold">Zenith Bank Transfer</p>
+                            <p class="font-bold text-lg">HopeBridge Community Foundation</p>
+                            <p class="font-bold text-2xl text-primary">1234567890</p>
+                        </div>
+                    </div>
+                    <div class="p-12 lg:p-16 space-y-8">
+                        <h3 class="text-2xl font-bold">Choose Amount (NGN)</h3>
+                        <div class="grid grid-cols-3 gap-3">
+                            <button
+                                class="p-4 rounded-xl bg-light dark:bg-gray-800 hover:bg-primary hover:text-white transition-all font-bold">5,000</button>
+                            <button
+                                class="p-4 rounded-xl bg-light dark:bg-gray-800 hover:bg-primary hover:text-white transition-all font-bold">10,000</button>
+                            <button
+                                class="p-4 rounded-xl bg-light dark:bg-gray-800 hover:bg-primary hover:text-white transition-all font-bold">25,000</button>
+                        </div>
+                        <button class="btn-primary w-full py-5 text-xl">Donate with Card</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Volunteer Application -->
+            <div id="volunteer" class="container mx-auto px-6 reveal">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="space-y-8">
+                        <h2 class="text-4xl font-display font-bold">Become a Volunteer</h2>
+                        <p class="text-lg opacity-70">Contribute your skills—teachers, mentors, digital specialists, and
+                            organizers needed.</p>
+                        <div class="flex gap-4 items-center">
+                            <div
+                                class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+                                <i data-lucide="users"></i></div>
+                            <p class="font-bold">Join 850+ Changemakers</p>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-gray-800 p-10 rounded-[2.5rem] shadow-xl border border-gray-100 dark:border-gray-700">
+                        <form class="space-y-6">
+                            <input type="text" placeholder="Full Name"
+                                class="w-full p-4 rounded-xl bg-light dark:bg-gray-700 border-none outline-none focus:ring-2 focus:ring-primary"
+                                required>
+                            <input type="email" placeholder="Email Address"
+                                class="w-full p-4 rounded-xl bg-light dark:bg-gray-700 border-none outline-none focus:ring-2 focus:ring-primary"
+                                required>
+                            <select
+                                class="w-full p-4 rounded-xl bg-light dark:bg-gray-700 border-none outline-none focus:ring-2 focus:ring-primary appearance-none">
+                                <option>Teaching</option>
+                                <option>Mentorship</option>
+                                <option>Digital Training</option>
+                            </select>
+                            <button class="btn-primary w-full py-4 text-lg">Submit Application</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section id="blog" class="py-24">
+            <div class="container mx-auto px-6 text-center mb-16 reveal">
+                <h2 class="text-primary font-bold uppercase tracking-widest mb-4">Latest Updates</h2>
+                <h3 class="text-4xl lg:text-6xl font-display font-bold">News & Impact Stories</h3>
+            </div>
+
+            <div class="container mx-auto px-6 grid md:grid-cols-3 gap-10">
+                <article
+                    class="bg-white dark:bg-gray-800 rounded-3xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 reveal">
+                    <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=800"
+                        class="w-full h-64 object-cover">
+                    <div class="p-8 space-y-4">
+                        <span class="text-primary font-bold text-sm">Community</span>
+                        <h4 class="text-2xl font-bold font-heading">Expanding Education to 5 New Communities</h4>
+                        <p class="opacity-70 line-clamp-3">Launching our "Bridge to School" initiative in five new
+                            communities across Nigeria.</p>
+                        <a href="#" class="inline-flex items-center gap-2 font-bold text-primary group">Read Story <i
+                                data-lucide="arrow-right"
+                                class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i></a>
+                    </div>
+                </article>
+
+                <article
+                    class="bg-white dark:bg-gray-800 rounded-3xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 reveal"
+                    style="animation-delay: 0.1s">
+                    <img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?w=800"
+                        class="w-full h-64 object-cover">
+                    <div class="p-8 space-y-4">
+                        <span class="text-primary font-bold text-sm">Success Story</span>
+                        <h4 class="text-2xl font-bold font-heading">Youth Mentorship Milestones</h4>
+                        <p class="opacity-70 line-clamp-3">Our latest mentorship cycle has seen 50 young adults gain
+                            digital skills.</p>
+                        <a href="#" class="inline-flex items-center gap-2 font-bold text-primary group">Read Story <i
+                                data-lucide="arrow-right"
+                                class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i></a>
+                    </div>
+                </article>
+
+                <article
+                    class="bg-white dark:bg-gray-800 rounded-3xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 reveal"
+                    style="animation-delay: 0.2s">
+                    <img src="https://images.unsplash.com/photo-1541544741938-0af808871cc0?w=800"
+                        class="w-full h-64 object-cover">
+                    <div class="p-8 space-y-4">
+                        <span class="text-primary font-bold text-sm">Sustainability</span>
+                        <h4 class="text-2xl font-bold font-heading">Clean Water Projects Completed</h4>
+                        <p class="opacity-70 line-clamp-3">Officially installing our 10th solar-powered borehole system.
+                        </p>
+                        <a href="#" class="inline-flex items-center gap-2 font-bold text-primary group">Read Story <i
+                                data-lucide="arrow-right"
+                                class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 bg-light dark:bg-gray-900">
+            <div class="container mx-auto px-6 text-center mb-16 reveal">
+                <h1 class="text-4xl lg:text-6xl font-display font-bold">Get In Touch</h1>
+                <p class="text-xl opacity-70 mt-4">Have questions or want to partner? We'd love to hear from you.</p>
+            </div>
+
+            <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-16">
+                <!-- Info -->
+                <div class="space-y-12 reveal">
+                    <div class="flex gap-6 items-start">
+                        <div
+                            class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary shrink-0">
+                            <i data-lucide="mail"></i></div>
+                        <div>
+                            <h4 class="text-xl font-bold">Email Us</h4>
+                            <p class="opacity-70">info@hopebridgefoundation.org</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6 items-start">
+                        <div
+                            class="w-14 h-14 bg-secondary/10 rounded-2xl flex items-center justify-center text-secondary shrink-0">
+                            <i data-lucide="phone"></i></div>
+                        <div>
+                            <h4 class="text-xl font-bold">Call Us</h4>
+                            <p class="opacity-70">+234 802 456 7890</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6 items-start">
+                        <div
+                            class="w-14 h-14 bg-dark/10 dark:bg-white/10 rounded-2xl flex items-center justify-center text-dark dark:text-white shrink-0">
+                            <i data-lucide="map-pin"></i></div>
+                        <div>
+                            <h4 class="text-xl font-bold">Our Office</h4>
+                            <p class="opacity-70">123 Empowerment Way, Lagos Island, Nigeria.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="bg-white dark:bg-gray-800 p-10 lg:p-16 rounded-[3rem] shadow-2xl reveal"
+                    style="animation-delay: 0.2s">
+                    <form class="space-y-6">
+                        <input type="text" placeholder="Full Name"
+                            class="w-full p-4 rounded-xl bg-light dark:bg-gray-700 border-none outline-none focus:ring-2 focus:ring-primary"
+                            required>
+                        <input type="email" placeholder="Email Address"
+                            class="w-full p-4 rounded-xl bg-light dark:bg-gray-700 border-none outline-none focus:ring-2 focus:ring-primary"
+                            required>
+                        <textarea rows="4" placeholder="Your Message"
+                            class="w-full p-4 rounded-xl bg-light dark:bg-gray-700 border-none outline-none focus:ring-2 focus:ring-primary"
+                            required></textarea>
+                        <button class="btn-primary w-full py-5 text-xl flex items-center justify-center gap-3">Send
+                            Message <i data-lucide="send"></i></button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-gray-400 py-20 px-6">
+        <div class="container mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+            <div class="space-y-6">
+                <a href="#home" class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                        <i data-lucide="heart" class="text-white w-6 h-6"></i>
+                    </div>
+                    <span class="text-2xl font-heading font-bold text-white">HopeBridge</span>
+                </a>
+                <p>Building hope and empowering communities through sustainable initiatives in education and youth
+                    development.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-primary transition-colors"><i data-lucide="facebook"></i></a>
+                    <a href="#" class="hover:text-primary transition-colors"><i data-lucide="twitter"></i></a>
+                    <a href="#" class="hover:text-primary transition-colors"><i data-lucide="instagram"></i></a>
+                    <a href="#" class="hover:text-primary transition-colors"><i data-lucide="linkedin"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-white text-lg font-bold mb-6">Quick Links</h4>
+                <ul class="space-y-4">
+                    <li><a href="#about" class="hover:text-white transition-colors">Our Story</a></li>
+                    <li><a href="#programs" class="hover:text-white transition-colors">Programs</a></li>
+                    <li><a href="#impact" class="hover:text-white transition-colors">Impact Statistics</a></li>
+                    <li><a href="#volunteer" class="hover:text-white transition-colors">Volunteer</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white text-lg font-bold mb-6">Support Us</h4>
+                <ul class="space-y-4">
+                    <li><a href="#donate" class="hover:text-white transition-colors">Make a Donation</a></li>
+                    <li><a href="#contact" class="hover:text-white transition-colors">Partnership</a></li>
+                    <li><a href="#blog" class="hover:text-white transition-colors">Latest News</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white text-lg font-bold mb-6">Newsletter</h4>
+                <p class="mb-6">Stay updated with our latest impact stories.</p>
+                <form class="flex gap-2">
+                    <input type="email" placeholder="Your email"
+                        class="bg-gray-800 border-none rounded-lg px-4 py-3 flex-1 focus:ring-2 focus:ring-primary outline-none">
+                    <button class="bg-primary text-white p-3 rounded-lg hover:bg-primary/90 transition-all">
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div
+            class="container mx-auto mt-20 pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+            <p>&copy; 2026 HopeBridge Community Foundation. All rights reserved.</p>
+            <div class="flex gap-8">
+                <a href="#" class="hover:text-white">Privacy Policy</a>
+                <a href="#" class="hover:text-white">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
